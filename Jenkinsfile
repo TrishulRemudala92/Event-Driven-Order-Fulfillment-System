@@ -18,6 +18,14 @@ pipeline {
                 sh 'ls -la'
             }
         }
+        stage('Verify Tools') {
+           steps{
+                sh 'java-version'
+                sh 'mvn -version'
+                sh 'which java'
+                sh 'which mvn'
+           }
+        }
     }
 
     post {
