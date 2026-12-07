@@ -26,6 +26,13 @@ pipeline {
                 sh 'which mvn'
            }
         }
+        stage('Build Order Service') {
+           steps{
+               dir('order-service'){
+                   sh 'mvn clean package'
+              }
+           }
+          }
     }
 
     post {
