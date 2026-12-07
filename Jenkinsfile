@@ -33,6 +33,27 @@ pipeline {
               }
            }
           }
+        stage('Build Product Service') {
+                   steps{
+                       dir('product-service'){
+                           sh 'mvn clean package'
+                      }
+                   }
+                  }
+        stage('Build Payment Service') {
+                   steps{
+                       dir('payment-service'){
+                           sh 'mvn clean package'
+                      }
+                   }
+                  }
+        stage('Build User Service') {
+                   steps{
+                       dir('user-service'){
+                           sh 'mvn clean package'
+                      }
+                   }
+                  }
     }
 
     post {
